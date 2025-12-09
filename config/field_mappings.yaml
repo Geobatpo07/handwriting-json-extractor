@@ -1,0 +1,101 @@
+# Form field mappings
+# Define the schema for your specific form type
+
+form_schema:
+  # Text fields
+  nom:
+    type: "text"
+    required: true
+    position: "top-left"
+    description: "Patient/person name"
+    
+  prenom:
+    type: "text"
+    required: false
+    position: "top-left"
+    description: "First name"
+    
+  date_naissance:
+    type: "date"
+    required: true
+    format: "YYYY-MM-DD"
+    validation_regex: "\\d{4}-\\d{2}-\\d{2}"
+    description: "Date of birth"
+    
+  adresse:
+    type: "text"
+    required: false
+    multiline: true
+    description: "Address"
+    
+  ville:
+    type: "text"
+    required: false
+    description: "City"
+    
+  code_postal:
+    type: "text"
+    required: false
+    validation_regex: "\\d{5}"
+    description: "Postal code"
+    
+  telephone:
+    type: "text"
+    required: false
+    validation_regex: "\\d{10}"
+    description: "Phone number"
+    
+  email:
+    type: "email"
+    required: false
+    validation_regex: "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}"
+    description: "Email address"
+    
+  # Multi-line text fields
+  diagnostic:
+    type: "text"
+    required: false
+    multiline: true
+    description: "Medical diagnosis or notes"
+    
+  observations:
+    type: "text"
+    required: false
+    multiline: true
+    description: "Additional observations"
+    
+  # Boolean fields (checkboxes)
+  signature_presente:
+    type: "boolean"
+    required: false
+    description: "Signature present"
+    
+  consentement:
+    type: "boolean"
+    required: false
+    description: "Consent checkbox"
+    
+  urgence:
+    type: "boolean"
+    required: false
+    description: "Emergency case"
+
+# Field positioning hints (optional)
+# Used for spatial matching when labels are unclear
+layout_hints:
+  top_section:
+    - nom
+    - prenom
+    - date_naissance
+  
+  middle_section:
+    - adresse
+    - ville
+    - code_postal
+    - telephone
+    - email
+  
+  bottom_section:
+    - diagnostic
+    - observations
+    - signature_presente

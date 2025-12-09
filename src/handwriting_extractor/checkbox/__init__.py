@@ -1,0 +1,1 @@
+"""Checkbox detection module"""

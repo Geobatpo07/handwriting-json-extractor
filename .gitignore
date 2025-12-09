@@ -205,3 +205,41 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# ============================================
+# Handwriting JSON Extractor - Project Specific
+# ============================================
+
+# Model weights and checkpoints
+models/*.pt
+models/*.pth
+models/*.onnx
+models/layout/*.pt
+models/ocr/*.pt
+models/checkbox/*.pt
+
+# Data files (keep directory structure)
+data/samples/*.jpg
+data/samples/*.png
+data/samples/*.jpeg
+data/outputs/*.json
+data/outputs/*.yaml
+
+# Keep directory structure with .gitkeep files
+!models/.gitkeep
+!models/layout/.gitkeep
+!models/ocr/.gitkeep
+!models/checkbox/.gitkeep
+!data/samples/.gitkeep
+!data/outputs/.gitkeep
+!data/annotations/layout/.gitkeep
+!data/annotations/checkbox/.gitkeep
+
+# Training runs
+runs/
+wandb/
+
+# Temporary processing files
+tmp/
+temp/
+*.tmp

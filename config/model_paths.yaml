@@ -1,0 +1,26 @@
+# Model paths configuration
+# Update these paths after downloading or training models
+
+layout:
+  # YOLOv8 layout detection model
+  # Download pre-trained: yolov8m.pt or use custom trained model
+  model_path: "models/layout/yolov8m-layout.pt"
+  default_weights: "yolov8m.pt"  # Fallback to pre-trained
+
+ocr:
+  # TrOCR model from HuggingFace
+  # Will be downloaded automatically on first use
+  trocr_base: "microsoft/trocr-base-handwritten"
+  trocr_large: "microsoft/trocr-large-handwritten"
+  
+  # Alternative OCR models
+  parseq: "baudm/parseq"
+  paddleocr: "paddleocr"  # Installed separately
+
+checkbox:
+  # Checkbox detection model (optional, uses OpenCV by default)
+  model_path: "models/checkbox/yolov8n-checkbox.pt"
+  use_ml: false  # Set to true to use ML model instead of OpenCV
+
+# Cache directory for HuggingFace models
+cache_dir: "models/.cache"

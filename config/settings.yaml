@@ -1,0 +1,59 @@
+# Global configuration settings
+device: "cpu"  # "cuda" or "cpu"
+batch_size: 4
+confidence_threshold: 0.5
+
+# Preprocessing options
+preprocessing:
+  enabled: true
+  resize_max: 1920
+  deskew: true
+  denoise: true
+  enhance_contrast: true
+  denoise_method: "bilateral"  # "bilateral", "gaussian", "median"
+
+# OCR configuration
+ocr:
+  engine: "trocr"  # "trocr", "parseq", "paddleocr"
+  model_name: "microsoft/trocr-base-handwritten"
+  language: "fr"  # "fr", "en", "multi"
+  batch_size: 8
+
+# Checkbox detection
+checkbox:
+  method: "cv"  # "cv" (OpenCV) or "ml" (YOLOv8)
+  threshold: 0.3  # For CV method
+
+# Post-processing
+postprocessing:
+  enabled: true
+  normalize_dates: true
+  capitalize_names: true
+  spell_check: false  # Lightweight spell checking (experimental)
+
+# Output configuration
+output:
+  format: "json"  # "json" or "yaml"
+  pretty_print: true
+  include_metadata: true
+  include_confidence: true
+
+# Paths (relative to project root)
+paths:
+  models_dir: "models"
+  data_dir: "data"
+  output_dir: "data/outputs"
+  config_dir: "config"
+
+# Model paths
+models:
+  layout_path: "yolov8m.pt"  # Will use pre-trained YOLOv8 for now
+  ocr_model: "microsoft/trocr-base-handwritten"
+  checkbox_path: null  # Optional, uses OpenCV by default
+
+# Logging
+logging:
+  level: "INFO"  # "DEBUG", "INFO", "WARNING", "ERROR"
+  file: "logs/extraction.log"
+  console: true
+
